@@ -1,0 +1,18 @@
+{% extends "rentals/base.html" %}{% load i18n %}
+{% block title %}{% translate "Log in" %} · {% translate "Rental Calendar" %}{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <div class="login-head">
+    <h1>{% translate "Rental Calendar" %}{% if DEMO_MODE %} {% include "rentals/_demo_badge.html" %}{% endif %}</h1>
+    {% include "rentals/_lang_switch.html" %}
+  </div>
+  {% if form.errors %}<p class="error">{% translate "Wrong username or password." %}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>{% translate "Username" %} <input type="text" name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
+    <label>{% translate "Password" %} <input type="password" name="password" autocomplete="current-password" required></label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="primary">{% translate "Log in" %}</button>
+  </form>
+</div>
+{% endblock %}

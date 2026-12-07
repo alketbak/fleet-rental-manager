@@ -1,0 +1,6 @@
+<label class="{{ extra_class }}{% if field.errors %} has-error{% endif %}">
+  {{ field.label }}{% if field.field.required and not field.field.disabled %} *{% endif %}
+  {{ field }}
+  {% if field.name == 'price' %}<span class="unit">{{ CURRENCY }}</span>{% endif %}
+  {% for e in field.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+</label>

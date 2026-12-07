@@ -1,0 +1,50 @@
+{% extends "rentals/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Reports" %} · {% translate "Rental Calendar" %}{% endblock %}
+{% block body_class %}page-reports{% endblock %}
+
+{% block content %}
+<div class="report-top">
+  <h1>{% translate "Reports" %}</h1>
+  <form class="report-form" action="{% url 'reports' %}" method="get">
+    <label>{% translate "Year" %}
+      <select name="year" onchange="this.form.submit()">
+        {% for y in years %}<option value="{{ y }}"{% if y == year %} selected{% endif %}>{{ y }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{% translate "Month" %}
+      <select name="month" onchange="this.form.submit()">
+        <option value="">{% translate "Whole year" %}</option>
+        {% for number, name in month_names %}<option value="{{ number }}"{% if number == month %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <noscript><button type="submit">{% translate "Show" %}</button></noscript>
+  </form>
+  <span class="spacer"></span>
+  <a class="btn btn-primary" href="{{ excel_url }}" download>{% translate "Download Excel" %}</a>
+</div>
+<p class="muted small">{% blocktranslate with period=period.label %}The Excel file has three sheets: by month ({{ year }}), by car and every booking ({{ period }}).{% endblocktranslate %}</p>
+
+{% translate "Click a month to see its cars below." as month_note %}
+{% include "rentals/_report_table.html" with table=months_table csv_url=csv_urls.by_month note=month_note %}
+{% include "rentals/_report_table.html" with table=cars_table csv_url=csv_urls.by_car %}
+
+<section class="report">
+  <div class="report-head">
+    <h2>{% blocktranslate with period=period.label %}Bookings, {{ period }}{% endblocktranslate %}</h2>
+    <a href="{{ csv_urls.bookings }}" download>CSV</a>
+  </div>
+  <p class="muted">{% blocktranslate count n=bookings_count with period=period.label %}{{ n }} booking picked up in {{ period }}, with customer, car, dates, price and status.{% plural %}{{ n }} bookings picked up in {{ period }}, with customer, car, dates, price and status.{% endblocktranslate %}
+    {% if bookings_count %}{% translate "They're in the Excel file, or download them as CSV." %}{% endif %}</p>
+</section>
+
+<details class="report-help">
+  <summary>{% translate "How these numbers are counted" %}</summary>
+  <ul>
+    <li>{% translate "<strong>Bookings</strong> count in the month of their pickup. Cancelled bookings only appear under <em>Cancelled</em>." %}</li>
+    <li>{% translate "<strong>Rental days</strong> are the time cars were booked or out within the period, in Tirana time (24 hours = 1 day). A booking from 30 Nov 10:00 to 3 Dec 10:00 gives 0.6 days to November and 2.4 days to December." %}</li>
+    <li>{% translate "<strong>Utilisation</strong> is rental days ÷ (cars × days in the period), using the active cars plus any deactivated car that was rented then." %}</li>
+    <li>{% translate "<strong>Revenue</strong> is the price of the bookings picked up in the period. Bookings without a price add nothing. <strong>Avg per day</strong> is that revenue ÷ the length of the priced bookings." %}</li>
+  </ul>
+</details>
+{% endblock %}

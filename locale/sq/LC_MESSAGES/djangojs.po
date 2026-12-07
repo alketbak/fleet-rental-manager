@@ -1,0 +1,80 @@
+# Albanian (Shqip) translation of the Rental Calendar.
+# Update after changing texts: python manage.py makemessages -l sq (and -d djangojs), translate, compilemessages.
+msgid ""
+msgstr ""
+"Project-Id-Version: Rental Calendar\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:36+0100\n"
+"PO-Revision-Date: 2026-12-06 15:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Yes, save"
+msgstr "Po, ruaje"
+
+msgid "No, put it back"
+msgstr "Jo, ktheje si ishte"
+
+msgid "Return must be after pickup"
+msgstr "Kthimi duhet të jetë pas marrjes"
+
+#, javascript-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s ditë"
+msgstr[1] "%s ditë"
+
+msgctxt "hours, short"
+msgid "h"
+msgstr "orë"
+
+msgctxt "minutes, short"
+msgid "min"
+msgstr "min"
+
+msgid "Choose a date"
+msgstr "Zgjidh një datë"
+
+msgid "Previous month"
+msgstr "Muaji i mëparshëm"
+
+msgid "Next month"
+msgstr "Muaji tjetër"
+
+msgid "Please log in again."
+msgstr "Hyr përsëri."
+
+msgid "Something went wrong."
+msgstr "Diçka shkoi keq."
+
+msgid "overdue"
+msgstr "me vonesë"
+
+msgid "Car"
+msgstr "Makina"
+
+msgid "Pickup"
+msgstr "Marrja"
+
+msgid "Return"
+msgstr "Kthimi"
+
+msgid "Change %(customer)s's booking?"
+msgstr "Të ndryshohet rezervimi i klientit %(customer)s?"
+
+msgid "Not changed."
+msgstr "Nuk u ndryshua."
+
+msgid "Saved:"
+msgstr "U ruajt:"
+
+msgid "Exit full screen"
+msgstr "Dil nga ekrani i plotë"
+
+msgid "Full screen"
+msgstr "Ekran i plotë"

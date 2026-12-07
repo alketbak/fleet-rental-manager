@@ -1,0 +1,7 @@
+{% load i18n %}{% get_current_language as LANG %}
+{# The EN / SQ switch: remembers the choice in a cookie and comes back to the same page. #}
+<form class="lang-switch" action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Language' %}">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" name="language" value="en-gb" title="English" lang="en"{% if LANG != "sq" %} aria-pressed="true"{% endif %}>EN</button>
+  <button type="submit" name="language" value="sq" title="Shqip" lang="sq"{% if LANG == "sq" %} aria-pressed="true"{% endif %}>SQ</button>
+</form>

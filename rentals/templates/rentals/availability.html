@@ -1,0 +1,65 @@
+{% extends "rentals/base.html" %}
+{% load i18n rentals_tags %}
+{% block title %}{% translate "Availability" %} · {% translate "Rental Calendar" %}{% endblock %}
+{% block body_class %}page-narrow{% endblock %}
+
+{% block content %}
+<h1>{% translate "Which cars are free?" %}</h1>
+<form class="avail-form" action="{% url 'availability' %}" method="get">
+  <label>{% translate "Pickup" %} <input type="datetime-local" name="from" value="{{ start_value }}" step="900" required></label>
+  <label>{% translate "Return" %} <input type="datetime-local" name="to" value="{{ end_value }}" step="900" required></label>
+  <button type="submit" class="primary">{% translate "Check" %}</button>
+</form>
+{% if error %}<p class="flash err">{{ error }}</p>{% endif %}
+
+<div id="results" hx-get="{{ request.get_full_path }}" hx-trigger="rc-changed from:body" hx-select="#results" hx-swap="outerHTML">
+{% if result %}
+  <p class="muted result-count">
+    {{ start|date:"D j M H:i" }} → {{ end|date:"D j M H:i" }} ({{ length|duration }}):
+    <strong>{% blocktranslate count n=result.free|length %}{{ n }} free{% plural %}{{ n }} free{% endblocktranslate %}</strong>, {% blocktranslate count n=result.busy|length %}{{ n }} booked{% plural %}{{ n }} booked{% endblocktranslate %}.
+  </p>
+
+  <section class="plan-section">
+    <h2>{% translate "Free" context "cars" %} <span class="count">{{ result.free|length }}</span></h2>
+    <ul class="cards">
+      {% for car in result.free %}
+      <li class="card-row avail-free">
+        <div class="avail-row">
+          <div class="row-car"><strong>{{ car.name }}</strong> <span class="plate">{{ car.plate }}</span></div>
+          <button type="button" class="primary book"
+                  data-modal-url="{% url 'reservation_create' %}?car={{ car.pk }}&amp;snap=exact&amp;start={{ start.isoformat|urlencode }}&amp;end={{ end.isoformat|urlencode }}">{% translate "Book" %}</button>
+        </div>
+        {% if car.not_back %}
+          <div class="row-warn">{% blocktranslate with customer=car.not_back.customer_name when=car.not_back.return_at|date:"j M H:i" %}Not back yet: still out with {{ customer }}, was due {{ when }}.{% endblocktranslate %}</div>
+        {% endif %}
+      </li>
+      {% empty %}
+      <li class="empty">{% translate "No car is free for the whole period." %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if result.busy %}
+  <section class="plan-section">
+    <h2>{% translate "Booked" context "cars" %} <span class="count">{{ result.busy|length }}</span></h2>
+    <ul class="cards">
+      {% for car, conflicts in result.busy %}
+      <li class="card-row avail-busy">
+        <div class="row-car"><strong>{{ car.name }}</strong> <span class="plate">{{ car.plate }}</span></div>
+        <ul class="conflicts">
+          {% for r in conflicts %}
+          <li>
+            <a href="#" data-modal-url="{% url 'reservation_edit' r.pk %}">{{ r.customer_name }}</a>
+            <span class="muted">{{ r.pickup_at|date:"j M H:i" }} → {{ r.return_at|date:"j M H:i" }}</span>
+            <span class="badge res-{{ r.status }}">{{ r.get_status_display }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% load i18n %}
+{# Modal content for creating/editing a reservation. Swapped into #modal-body by htmx. #}
+<div class="modal-inner" hx-target="#modal-body" hx-swap="innerHTML">
+  <header class="modal-head">
+    <h2 id="modal-title">
+      {% if reservation %}{{ reservation.customer_name }}{% else %}{% translate "New reservation" %}{% endif %}
+    </h2>
+    {% if reservation %}
+      <span class="badge res-{{ reservation.status }}">{{ reservation.get_status_display }}</span>
+    {% endif %}
+    <button type="button" class="close" aria-label="{% translate 'Close' %}" onclick="this.closest('dialog').close()">×</button>
+  </header>
+
+  {% if message %}<p class="flash ok">{{ message }}</p>{% endif %}
+  {% if error %}<p class="flash err">{{ error }}</p>{% endif %}
+  {% if form.non_field_errors %}
+    <div class="flash err">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>
+  {% endif %}
+  {% if form.locked_note %}<p class="muted small">{{ form.locked_note }}</p>{% endif %}
+
+  <form hx-post="{{ action_url }}" class="res-form" novalidate>
+    {{ form.version }}
+    <div class="grid">
+      {# 1. When  2. Which car (only the free ones)  3. Who and the rest #}
+      {% include "rentals/_date_range_field.html" %}
+      {% include "rentals/_car_field.html" %}
+      {% for field in form.detail_fields %}
+        {% if field.name == "notes" %}{% include "rentals/_form_field.html" with extra_class="span-2" %}
+        {% else %}{% include "rentals/_form_field.html" with extra_class="" %}{% endif %}
+      {% endfor %}
+    </div>
+    <div class="modal-actions">
+      <button type="submit" class="primary">{% if reservation %}{% translate "Save changes" %}{% else %}{% translate "Create reservation" %}{% endif %}</button>
+      <button type="button" onclick="this.closest('dialog').close()">{% translate "Close" %}</button>
+    </div>
+  </form>
+
+  {% if reservation %}
+  <div class="status-actions">
+    {% for to, label in transitions %}
+      <button type="button" hx-post="{% url 'reservation_status' reservation.pk %}" hx-vals='{"to": "{{ to }}"}'>{{ label }}</button>
+    {% endfor %}
+    {% if can_cancel %}
+      <button type="button" class="danger" hx-post="{% url 'reservation_status' reservation.pk %}" hx-vals='{"to": "cancelled"}'
+              hx-confirm="{% blocktranslate with customer=reservation.customer_name %}Cancel the reservation of {{ customer }}?{% endblocktranslate %}">{% translate "Cancel reservation" %}</button>
+    {% endif %}
+    {% if undoable %}
+      <button type="button" class="link" hx-post="{% url 'reservation_undo' reservation.pk %}">
+        {% blocktranslate with from=undoable.get_from_status_display to=undoable.get_to_status_display %}Undo “{{ from }} → {{ to }}”{% endblocktranslate %}
+      </button>
+    {% endif %}
+  </div>
+  <p class="muted small meta">
+    {% with created=reservation.created_at|date:"j M Y H:i" changed=reservation.updated_at|date:"j M Y H:i" %}
+    {% if reservation.created_by %}{% blocktranslate with user=reservation.created_by %}Created {{ created }} by {{ user }}{% endblocktranslate %}{% else %}{% blocktranslate %}Created {{ created }}{% endblocktranslate %}{% endif %}
+    · {% blocktranslate %}last change {{ changed }}{% endblocktranslate %}
+    {% endwith %}
+  </p>
+  {% endif %}
+</div>

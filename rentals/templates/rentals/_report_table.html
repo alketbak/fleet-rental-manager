@@ -1,0 +1,31 @@
+{% load i18n %}
+<section class="report">
+  <div class="report-head">
+    <h2>{{ table.title }}</h2>
+    <a href="{{ csv_url }}" download>CSV</a>
+  </div>
+  {% if note %}<p class="muted small">{{ note }}</p>{% endif %}
+  <div class="table-wrap">
+    <table class="report-table">
+      <thead>
+        <tr>{% for col in table.columns %}<th class="k-{{ col.kind }}">{{ col.label }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for cells, link in table.display_rows %}
+        <tr>
+          {% for text, kind in cells %}
+            <td class="k-{{ kind }}">{% if forloop.first and link %}<a href="{{ link }}">{{ text }}</a>{% else %}{{ text }}{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ table.columns|length }}" class="muted">{% translate "No cars." %}</td></tr>
+        {% endfor %}
+      </tbody>
+      {% with totals=table.display_totals %}{% if totals %}
+      <tfoot>
+        <tr>{% for text, kind in totals %}<td class="k-{{ kind }}">{{ text }}</td>{% endfor %}</tr>
+      </tfoot>
+      {% endif %}{% endwith %}
+    </table>
+  </div>
+</section>

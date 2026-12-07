@@ -1,0 +1,21 @@
+{% extends "rentals/base.html" %}
+{% load i18n %}
+{% block title %}{{ day|date:"j M" }} · {% translate "Daily plan" %}{% endblock %}
+{% block body_class %}page-daily{% endblock %}
+
+{% block content %}
+<div class="day-nav">
+  <a class="day-arrow" href="{% url 'daily_day' prev_day %}" aria-label="{% translate 'Previous day' %}">‹</a>
+  <div class="day-title">
+    <h1>{{ day|date:"l j F" }}</h1>
+    {% if relative %}<span class="day-rel">{{ relative }}</span>{% else %}<a class="day-rel link" href="{% url 'daily' %}">{% translate "Go to today" %}</a>{% endif %}
+  </div>
+  <a class="day-arrow" href="{% url 'daily_day' next_day %}" aria-label="{% translate 'Next day' %}">›</a>
+</div>
+<form class="day-picker" action="{% url 'daily' %}" method="get">
+  <input type="date" name="date" value="{{ day|date:'Y-m-d' }}" aria-label="{% translate 'Pick a date' %}" onchange="this.form.submit()">
+  <noscript><button type="submit">{% translate "Go" %}</button></noscript>
+</form>
+
+{% include "rentals/_daily_plan.html" %}
+{% endblock %}

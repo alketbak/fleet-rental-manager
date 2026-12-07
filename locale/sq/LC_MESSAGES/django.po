@@ -1,0 +1,822 @@
+# Albanian (Shqip) translation of the Rental Calendar.
+# Update after changing texts: python manage.py makemessages -l sq (and -d djangojs), translate, compilemessages.
+msgid ""
+msgstr ""
+"Project-Id-Version: Rental Calendar\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 21:20+0100\n"
+"PO-Revision-Date: 2026-12-06 15:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Rental Calendar admin"
+msgstr "Administrimi i Kalendarit të Rezervimeve"
+
+msgid "Cars, users and reservations"
+msgstr "Makinat, përdoruesit dhe rezervimet"
+
+msgid "Dates and places"
+msgstr "Datat dhe vendet"
+
+msgid "Status"
+msgstr "Statusi"
+
+msgid "Mark selected as rented"
+msgstr "Shëno të zgjedhurat si me qira"
+
+#, python-format
+msgid "%(n)d reservation marked rented."
+msgid_plural "%(n)d reservations marked rented."
+msgstr[0] "%(n)d rezervim u shënua si me qira."
+msgstr[1] "%(n)d rezervime u shënuan si me qira."
+
+msgid "Mark selected as returned"
+msgstr "Shëno të zgjedhurat si të kthyera"
+
+#, python-format
+msgid "%(n)d reservation marked returned."
+msgid_plural "%(n)d reservations marked returned."
+msgstr[0] "%(n)d rezervim u shënua si i kthyer."
+msgstr[1] "%(n)d rezervime u shënuan si të kthyera."
+
+msgid "Mark selected as cancelled"
+msgstr "Shëno të zgjedhurat si të anuluara"
+
+#, python-format
+msgid "%(n)d reservation marked cancelled."
+msgid_plural "%(n)d reservations marked cancelled."
+msgstr[0] "%(n)d rezervim u shënua si i anuluar."
+msgstr[1] "%(n)d rezervime u shënuan si të anuluara."
+
+msgid "Undo the last status change of selected"
+msgstr "Zhbëj ndryshimin e fundit të statusit të të zgjedhurave"
+
+#, python-format
+msgid "Undid the last status change of %(n)d reservation."
+msgid_plural "Undid the last status change of %(n)d reservations."
+msgstr[0] "U zhbë ndryshimi i fundit i statusit për %(n)d rezervim."
+msgstr[1] "U zhbë ndryshimi i fundit i statusit për %(n)d rezervime."
+
+msgid "Time"
+msgstr "Ora"
+
+msgid "Pickup date"
+msgstr "Data e marrjes"
+
+msgid "Pickup time"
+msgstr "Ora e marrjes"
+
+msgid "Return date"
+msgstr "Data e kthimit"
+
+msgid "Return time"
+msgstr "Ora e kthimit"
+
+msgid "Pick the pickup and return first"
+msgstr "Zgjidh fillimisht marrjen dhe kthimin"
+
+msgid "The return must be after the pickup"
+msgstr "Kthimi duhet të jetë pas marrjes"
+
+msgid "not back yet"
+msgstr "ende pa u kthyer"
+
+#, python-format
+msgid "Choose a car (%(free)d free)"
+msgstr "Zgjidh një makinë (%(free)d të lira)"
+
+msgid "No car is free for these dates"
+msgstr "Asnjë makinë nuk është e lirë për këto data"
+
+#, python-format
+msgid "%(free)d of %(total)d car free for these dates"
+msgid_plural "%(free)d of %(total)d cars free for these dates"
+msgstr[0] "%(free)d nga %(total)d makinë e lirë për këto data"
+msgstr[1] "%(free)d nga %(total)d makina të lira për këto data"
+
+#, python-format
+msgid "%(car)s is booked then by %(customer)s, %(start)s – %(end)s. Choose another car or change the dates."
+msgstr ""
+"%(car)s është e rezervuar atëherë nga %(customer)s, %(start)s – %(end)s. Zgjidh një makinë tjetër ose ndrysho datat."
+
+msgid "This reservation is returned: car and dates are locked."
+msgstr "Ky rezervim është kthyer: makina dhe datat janë të kyçura."
+
+msgid "This reservation is cancelled: car and dates are locked."
+msgstr "Ky rezervim është anuluar: makina dhe datat janë të kyçura."
+
+msgid ""
+"Someone else changed this reservation while you had it open. Close this window and open it again to see their changes."
+msgstr ""
+"Dikush tjetër e ndryshoi këtë rezervim ndërsa e kishe të hapur. Mbyll këtë dritare dhe hape përsëri për të parë "
+"ndryshimet."
+
+msgid "name / model"
+msgstr "emri / modeli"
+
+msgid "plate"
+msgstr "targa"
+
+msgid "Stored in capitals without spaces."
+msgstr "Ruhet me shkronja të mëdha, pa hapësira."
+
+msgid "display order"
+msgstr "radha e shfaqjes"
+
+msgid "Lower numbers are shown first."
+msgstr "Numrat më të vegjël shfaqen të parët."
+
+msgid "active"
+msgstr "aktive"
+
+msgid "Inactive cars are hidden from the calendar and availability."
+msgstr "Makinat joaktive fshihen nga kalendari dhe nga disponueshmëria."
+
+msgid "car"
+msgstr "makinë"
+
+msgid "cars"
+msgstr "makina"
+
+msgid "Booked"
+msgstr "Rezervuar"
+
+msgid "Rented"
+msgstr "Me qira"
+
+msgid "Returned"
+msgstr "Kthyer"
+
+msgid "Cancelled"
+msgstr "Anuluar"
+
+msgctxt "reservation field"
+msgid "car"
+msgstr "makina"
+
+msgid "customer name"
+msgstr "emri i klientit"
+
+msgid "phone"
+msgstr "telefoni"
+
+msgid "pickup"
+msgstr "marrja"
+
+msgid "return"
+msgstr "kthimi"
+
+msgid "pickup location"
+msgstr "vendi i marrjes"
+
+msgid "return location"
+msgstr "vendi i kthimit"
+
+msgid "price"
+msgstr "çmimi"
+
+msgid "notes"
+msgstr "shënime"
+
+msgid "status"
+msgstr "statusi"
+
+msgid "created by"
+msgstr "krijuar nga"
+
+msgid "created at"
+msgstr "krijuar më"
+
+msgid "updated at"
+msgstr "ndryshuar më"
+
+msgid "reservation"
+msgstr "rezervim"
+
+msgid "reservations"
+msgstr "rezervime"
+
+msgid "This car is already booked for that time."
+msgstr "Kjo makinë është e rezervuar tashmë për atë kohë."
+
+#, python-format
+msgid "%(car)s is already booked by %(customer)s, %(start)s – %(end)s."
+msgstr "%(car)s është e rezervuar tashmë nga %(customer)s, %(start)s – %(end)s."
+
+msgid "The return must be after the pickup."
+msgstr "Kthimi duhet të jetë pas marrjes."
+
+msgid "from"
+msgstr "nga"
+
+msgid "to"
+msgstr "në"
+
+msgid "changed by"
+msgstr "ndryshuar nga"
+
+msgid "changed at"
+msgstr "ndryshuar më"
+
+msgid "undone by"
+msgstr "zhbërë nga"
+
+msgid "undone at"
+msgstr "zhbërë më"
+
+msgid "status change"
+msgstr "ndryshim statusi"
+
+msgid "status changes"
+msgstr "ndryshime statusi"
+
+msgid "Bookings"
+msgstr "Rezervime"
+
+msgid "Rental days"
+msgstr "Ditë qiraje"
+
+msgid "Utilisation"
+msgstr "Shfrytëzimi"
+
+msgid "Revenue"
+msgstr "Të ardhurat"
+
+msgid "Avg length (days)"
+msgstr "Kohëzgjatja mesatare (ditë)"
+
+msgid "Avg per day"
+msgstr "Mesatarja në ditë"
+
+#, python-format
+msgid "By month, %(year)s"
+msgstr "Sipas muajve, %(year)s"
+
+#, python-format
+msgid "By month %(period)s"
+msgstr "Sipas muajve %(period)s"
+
+msgid "Month"
+msgstr "Muaji"
+
+msgid "Total"
+msgstr "Gjithsej"
+
+#, python-format
+msgid "%(n)d car"
+msgid_plural "%(n)d cars"
+msgstr[0] "%(n)d makinë"
+msgstr[1] "%(n)d makina"
+
+#, python-format
+msgid "By car, %(period)s"
+msgstr "Sipas makinave, %(period)s"
+
+#, python-format
+msgid "By car %(period)s"
+msgstr "Sipas makinave %(period)s"
+
+msgid "Car"
+msgstr "Makina"
+
+msgid "Plate"
+msgstr "Targa"
+
+#, python-format
+msgid "Bookings, %(period)s"
+msgstr "Rezervimet, %(period)s"
+
+#, python-format
+msgid "Bookings %(period)s"
+msgstr "Rezervimet %(period)s"
+
+msgid "Pickup"
+msgstr "Marrja"
+
+msgid "Return"
+msgstr "Kthimi"
+
+msgid "Days"
+msgstr "Ditë"
+
+msgid "Customer"
+msgstr "Klienti"
+
+msgid "Phone"
+msgstr "Telefoni"
+
+msgid "Pickup location"
+msgstr "Vendi i marrjes"
+
+msgid "Return location"
+msgstr "Vendi i kthimit"
+
+msgid "Price"
+msgstr "Çmimi"
+
+msgid "Notes"
+msgstr "Shënime"
+
+msgid "Created"
+msgstr "Krijuar"
+
+#, python-format
+msgid "A %(current)s reservation can't be marked %(target)s."
+msgstr "Një rezervim që është %(current)s nuk mund të shënohet si %(target)s."
+
+msgid "There is no status change to undo."
+msgstr "Nuk ka asnjë ndryshim statusi për të zhbërë."
+
+msgid "The status was changed somewhere else, so the last change can't be undone."
+msgstr "Statusi u ndryshua diku tjetër, prandaj ndryshimi i fundit nuk mund të zhbëhet."
+
+msgid "Someone else changed this reservation meanwhile. The calendar has been refreshed."
+msgstr "Dikush tjetër e ndryshoi këtë rezervim ndërkohë. Kalendari u rifreskua."
+
+#, python-format
+msgid "A %(status)s reservation can't be changed."
+msgstr "Një rezervim që është %(status)s nuk mund të ndryshohet."
+
+msgid "That car doesn't exist or is inactive."
+msgstr "Ajo makinë nuk ekziston ose është joaktive."
+
+msgid "Newest added first"
+msgstr "Të shtuarat së fundi në fillim"
+
+msgid "Pickup date, earliest first"
+msgstr "Data e marrjes, më e hershmja në fillim"
+
+msgid "Pickup date, latest first"
+msgstr "Data e marrjes, më e voneja në fillim"
+
+msgid "All dates"
+msgstr "Të gjitha datat"
+
+msgid "Current & upcoming"
+msgstr "Aktuale dhe të ardhshme"
+
+msgid "Finished"
+msgstr "Të përfunduara"
+
+msgid "Log in"
+msgstr "Hyr"
+
+msgid "Rental Calendar"
+msgstr "Kalendari i Rezervimeve"
+
+msgid "Wrong username or password."
+msgstr "Përdoruesi ose fjalëkalimi është i gabuar."
+
+msgid "Username"
+msgstr "Përdoruesi"
+
+msgid "Password"
+msgstr "Fjalëkalimi"
+
+msgid "Overdue"
+msgstr "Me vonesë"
+
+msgid "Still rented after their return time."
+msgstr "Ende me qira pas orës së kthimit."
+
+msgid "Pickups"
+msgstr "Marrjet"
+
+msgid "No pickups on this day."
+msgstr "Asnjë marrje në këtë ditë."
+
+msgid "Returns"
+msgstr "Kthimet"
+
+msgid "No returns on this day."
+msgstr "Asnjë kthim në këtë ditë."
+
+#, python-format
+msgid "due %(when)s"
+msgstr "afati %(when)s"
+
+#, python-format
+msgid "%(late)s late"
+msgstr "%(late)s vonesë"
+
+msgid "not picked up yet"
+msgstr "ende pa u marrë"
+
+#, python-format
+msgid "back %(when)s"
+msgstr "kthehet %(when)s"
+
+#, python-format
+msgid "out since %(when)s"
+msgstr "jashtë që më %(when)s"
+
+#, python-format
+msgid "Car not back yet: still out with %(customer)s, due %(when)s."
+msgstr "Makina nuk është kthyer ende: është ende te %(customer)s, afati %(when)s."
+
+#, python-format
+msgid "Call %(phone)s"
+msgstr "Telefono %(phone)s"
+
+msgid "Mark rented"
+msgstr "Shëno si me qira"
+
+msgid "Mark returned"
+msgstr "Shëno si të kthyer"
+
+#, python-format
+msgid "Undo “%(from)s → %(to)s”"
+msgstr "Zhbëj “%(from)s → %(to)s”"
+
+msgid "Choose a date"
+msgstr "Zgjidh një datë"
+
+msgid "Pickup and return dates"
+msgstr "Datat e marrjes dhe të kthimit"
+
+msgctxt "label: demo version"
+msgid "Demo"
+msgstr "Demo"
+
+msgid "Language"
+msgstr "Gjuha"
+
+msgid "No cars."
+msgstr "Asnjë makinë."
+
+msgid "New reservation"
+msgstr "Rezervim i ri"
+
+msgid "Close"
+msgstr "Mbyll"
+
+msgid "Save changes"
+msgstr "Ruaj ndryshimet"
+
+msgid "Create reservation"
+msgstr "Krijo rezervimin"
+
+#, python-format
+msgid "Cancel the reservation of %(customer)s?"
+msgstr "Të anulohet rezervimi i klientit %(customer)s?"
+
+msgid "Cancel reservation"
+msgstr "Anulo rezervimin"
+
+#, python-format
+msgid "Created %(created)s by %(user)s"
+msgstr "Krijuar më %(created)s nga %(user)s"
+
+#, python-format
+msgid "Created %(created)s"
+msgstr "Krijuar më %(created)s"
+
+#, python-format
+msgid "last change %(changed)s"
+msgstr "ndryshimi i fundit %(changed)s"
+
+msgid "Availability"
+msgstr "Disponueshmëria"
+
+msgid "Which cars are free?"
+msgstr "Cilat makina janë të lira?"
+
+msgid "Check"
+msgstr "Kontrollo"
+
+#, python-format
+msgid "%(n)s free"
+msgid_plural "%(n)s free"
+msgstr[0] "%(n)s e lirë"
+msgstr[1] "%(n)s të lira"
+
+#, python-format
+msgid "%(n)s booked"
+msgid_plural "%(n)s booked"
+msgstr[0] "%(n)s e rezervuar"
+msgstr[1] "%(n)s të rezervuara"
+
+msgctxt "cars"
+msgid "Free"
+msgstr "Të lira"
+
+msgid "Book"
+msgstr "Rezervo"
+
+#, python-format
+msgid "Not back yet: still out with %(customer)s, was due %(when)s."
+msgstr "Nuk është kthyer ende: është ende te %(customer)s, afati ishte %(when)s."
+
+msgid "No car is free for the whole period."
+msgstr "Asnjë makinë nuk është e lirë për gjithë periudhën."
+
+msgctxt "cars"
+msgid "Booked"
+msgstr "Të rezervuara"
+
+msgid "Menu"
+msgstr "Menyja"
+
+msgid "Timeline"
+msgstr "Kalendari"
+
+msgid "Daily plan"
+msgstr "Plani ditor"
+
+msgid "Reservations"
+msgstr "Rezervimet"
+
+msgid "Reports"
+msgstr "Raporte"
+
+msgid "Name, phone or plate"
+msgstr "Emri, telefoni ose targa"
+
+msgid "Search reservations"
+msgstr "Kërko rezervime"
+
+msgid "Admin"
+msgstr "Administrimi"
+
+msgid "Log out"
+msgstr "Dil"
+
+msgid "No, put it back"
+msgstr "Jo, ktheje si ishte"
+
+msgid "Yes, save"
+msgstr "Po, ruaje"
+
+msgid "Previous day"
+msgstr "Dita e mëparshme"
+
+msgid "Go to today"
+msgstr "Shko te sot"
+
+msgid "Next day"
+msgstr "Dita tjetër"
+
+msgid "Pick a date"
+msgstr "Zgjidh një datë"
+
+msgid "Go"
+msgstr "Shko"
+
+msgid "Year"
+msgstr "Viti"
+
+msgid "Whole year"
+msgstr "Gjithë viti"
+
+msgid "Show"
+msgstr "Shfaq"
+
+msgid "Download Excel"
+msgstr "Shkarko Excel"
+
+#, python-format
+msgid "The Excel file has three sheets: by month (%(year)s), by car and every booking (%(period)s)."
+msgstr "Skedari Excel ka tri fletë: sipas muajve (%(year)s), sipas makinave dhe çdo rezervim (%(period)s)."
+
+msgid "Click a month to see its cars below."
+msgstr "Kliko një muaj për të parë makinat e tij më poshtë."
+
+#, python-format
+msgid "%(n)s booking picked up in %(period)s, with customer, car, dates, price and status."
+msgid_plural "%(n)s bookings picked up in %(period)s, with customer, car, dates, price and status."
+msgstr[0] "%(n)s rezervim i marrë në %(period)s, me klientin, makinën, datat, çmimin dhe statusin."
+msgstr[1] "%(n)s rezervime të marra në %(period)s, me klientin, makinën, datat, çmimin dhe statusin."
+
+msgid "They're in the Excel file, or download them as CSV."
+msgstr "Janë në skedarin Excel, ose shkarkoji si CSV."
+
+msgid "How these numbers are counted"
+msgstr "Si llogariten këto shifra"
+
+msgid ""
+"<strong>Bookings</strong> count in the month of their pickup. Cancelled bookings only appear under <em>Cancelled</em>."
+msgstr ""
+"<strong>Rezervimet</strong> llogariten në muajin e marrjes. Rezervimet e anuluara shfaqen vetëm te <em>Anuluar</em>."
+
+msgid ""
+"<strong>Rental days</strong> are the time cars were booked or out within the period, in Tirana time (24 hours = 1 "
+"day). A booking from 30 Nov 10:00 to 3 Dec 10:00 gives 0.6 days to November and 2.4 days to December."
+msgstr ""
+"<strong>Ditë qiraje</strong> janë koha kur makinat ishin të rezervuara ose jashtë brenda periudhës, sipas orës së "
+"Tiranës (24 orë = 1 ditë). Një rezervim nga 30 Nën 10:00 deri më 3 Dhj 10:00 i jep 0,6 ditë nëntorit dhe 2,4 ditë "
+"dhjetorit."
+
+msgid ""
+"<strong>Utilisation</strong> is rental days ÷ (cars × days in the period), using the active cars plus any deactivated "
+"car that was rented then."
+msgstr ""
+"<strong>Shfrytëzimi</strong> është ditë qiraje ÷ (makina × ditët e periudhës), duke marrë makinat aktive dhe çdo "
+"makinë të çaktivizuar që ishte me qira atëherë."
+
+msgid ""
+"<strong>Revenue</strong> is the price of the bookings picked up in the period. Bookings without a price add nothing. "
+"<strong>Avg per day</strong> is that revenue ÷ the length of the priced bookings."
+msgstr ""
+"<strong>Të ardhurat</strong> janë çmimi i rezervimeve të marra në periudhë. Rezervimet pa çmim nuk shtojnë asgjë. "
+"<strong>Mesatarja në ditë</strong> është ky shumë ÷ kohëzgjatja e rezervimeve me çmim."
+
+#, python-format
+msgid "%(n)s found"
+msgstr "%(n)s të gjetura"
+
+#, python-format
+msgid "%(n)s in total"
+msgstr "%(n)s gjithsej"
+
+msgid "Customer, phone or plate"
+msgstr "Klienti, telefoni ose targa"
+
+msgid "Search"
+msgstr "Kërko"
+
+msgid "Dates"
+msgstr "Datat"
+
+msgid "All statuses"
+msgstr "Të gjitha statuset"
+
+msgid "All cars"
+msgstr "Të gjitha makinat"
+
+msgid "inactive"
+msgstr "joaktive"
+
+msgid "Order"
+msgstr "Renditja"
+
+msgid "Clear filters"
+msgstr "Pastro filtrat"
+
+msgid "Added"
+msgstr "Shtuar"
+
+msgid "Open this booking"
+msgstr "Hap këtë rezervim"
+
+msgid "overdue"
+msgstr "me vonesë"
+
+#, python-format
+msgid "by %(user)s"
+msgstr "nga %(user)s"
+
+msgid "Pages"
+msgstr "Faqet"
+
+msgid "Previous"
+msgstr "E mëparshmja"
+
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "Faqja %(number)s nga %(total)s"
+
+msgid "Next"
+msgstr "Tjetra"
+
+msgid "No reservations match these filters."
+msgstr "Asnjë rezervim nuk përputhet me këto filtra."
+
+msgid "Show all"
+msgstr "Shfaq të gjitha"
+
+msgid "No reservations yet. Use <strong>+ New reservation</strong> to add the first one."
+msgstr "Ende nuk ka rezervime. Përdor <strong>+ Rezervim i ri</strong> për të shtuar të parin."
+
+msgid "Customer name, phone or plate"
+msgstr "Emri i klientit, telefoni ose targa"
+
+#, python-format
+msgid "Showing the newest %(n)s match."
+msgid_plural "Showing the newest %(n)s matches."
+msgstr[0] "Po shfaqet %(n)s rezultati më i ri."
+msgstr[1] "Po shfaqen %(n)s rezultatet më të reja."
+
+#, python-format
+msgid "%(n)s match."
+msgid_plural "%(n)s matches."
+msgstr[0] "%(n)s rezultat."
+msgstr[1] "%(n)s rezultate."
+
+msgid "Open"
+msgstr "Hap"
+
+msgid "Pickup day"
+msgstr "Dita e marrjes"
+
+#, python-format
+msgid "Nothing found for “%(q)s”."
+msgstr "Asgjë nuk u gjet për “%(q)s”."
+
+msgid ""
+"Search by any part of the customer's name, their phone number (spaces and country code don't matter) or the car's "
+"plate."
+msgstr ""
+"Kërko me çdo pjesë të emrit të klientit, me numrin e telefonit (hapësirat dhe prefiksi i shtetit nuk kanë rëndësi) ose"
+" me targën e makinës."
+
+msgid "Zoom"
+msgstr "Zmadhimi"
+
+msgid "Day"
+msgstr "Dita"
+
+msgid "Week"
+msgstr "Java"
+
+msgid "2 weeks"
+msgstr "2 javë"
+
+msgid "Back"
+msgstr "Mbrapa"
+
+msgid "Today"
+msgstr "Sot"
+
+msgid "Forward"
+msgstr "Përpara"
+
+msgid "Go to date"
+msgstr "Shko te data"
+
+msgid "Full screen"
+msgstr "Ekran i plotë"
+
+msgid "Show cancelled"
+msgstr "Shfaq të anuluarat"
+
+msgctxt "short button: new reservation"
+msgid "New"
+msgstr "Shto"
+
+msgid "Reservation timeline"
+msgstr "Kalendari i rezervimeve"
+
+msgid "No active cars yet. Add them in Admin → Cars."
+msgstr "Ende nuk ka makina aktive. Shtoji te Administrimi → Makina."
+
+msgid "Click a bar to open it. Drag a bar to move it, drag its edge to change pickup/return. Ctrl + scroll to zoom."
+msgstr ""
+"Kliko një rezervim për ta hapur. Tërhiqe për ta zhvendosur, tërhiq skajin për të ndryshuar marrjen/kthimin. Ctrl + "
+"rrota e miut për zmadhim."
+
+msgid "Tap a bar to open it. Swipe to scroll, pinch to zoom."
+msgstr "Prek një rezervim për ta hapur. Rrëshqit për të lëvizur, zmadho me dy gishta."
+
+msgctxt "days, short"
+msgid "d"
+msgstr "ditë"
+
+msgctxt "hours, short"
+msgid "h"
+msgstr "orë"
+
+msgctxt "minutes, short"
+msgid "min"
+msgstr "min"
+
+msgid "Tomorrow"
+msgstr "Nesër"
+
+msgid "Yesterday"
+msgstr "Dje"
+
+msgid "Enter both the pickup and the return time."
+msgstr "Vendos edhe marrjen, edhe kthimin."
+
+msgid "Unknown report format."
+msgstr "Format i panjohur raporti."
+
+#, python-format
+msgid "Booked %(car)s for %(customer)s."
+msgstr "U rezervua %(car)s për %(customer)s."
+
+#, python-format
+msgid "Saved %(customer)s."
+msgstr "U ruajt: %(customer)s."
+
+msgid "Unknown status."
+msgstr "Status i panjohur."
+
+#, python-format
+msgid "Marked %(status)s."
+msgstr "U shënua si %(status)s."
+
+#, python-format
+msgid "Undone: back to %(status)s."
+msgstr "U zhbë: u kthye në %(status)s."
+
+msgid "Invalid request."
+msgstr "Kërkesë e pavlefshme."
+
+msgid "Invalid date range."
+msgstr "Interval datash i pavlefshëm."

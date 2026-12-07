@@ -1,0 +1,49 @@
+{% load i18n rentals_tags %}
+{% with day_iso=day|date:"Y-m-d" %}
+<li class="card-row res-{{ r.status }}{% if r.late_by %} is-late{% endif %}{% if kind == 'pickup' and r.pickup_missed %} is-missed{% endif %}{% if r.pk == changed_pk %} just-changed{% endif %}" id="{{ kind }}-{{ r.pk }}">
+  <div class="row-head">
+    <span class="row-time">
+      {% if kind == "pickup" %}{{ r.pickup_at|time:"H:i" }}
+      {% elif kind == "return" %}{{ r.return_at|time:"H:i" }}
+      {% else %}{% blocktranslate with when=r.return_at|date:"j M H:i" %}due {{ when }}{% endblocktranslate %}{% endif %}
+    </span>
+    <span class="badge res-{{ r.status }}">{{ r.get_status_display }}</span>
+    {% if r.late_by %}<span class="late">{% blocktranslate with late=r.late_by|duration %}{{ late }} late{% endblocktranslate %}</span>
+    {% elif kind == "pickup" and r.pickup_missed %}<span class="late">{% translate "not picked up yet" %}</span>{% endif %}
+  </div>
+
+  <div class="row-car"><strong>{{ r.car.name }}</strong> <span class="plate">{{ r.car.plate }}</span></div>
+  <div class="row-customer">{{ r.customer_name }}</div>
+  <div class="row-where">
+    {% if kind == "pickup" %}{{ r.pickup_location }}{% else %}{{ r.return_location }}{% endif %}
+    {% if kind == "pickup" %}<span class="muted"> · {% blocktranslate with when=r.return_at|date:"j M H:i" %}back {{ when }}{% endblocktranslate %}</span>
+    {% elif kind == "return" %}<span class="muted"> · {% blocktranslate with when=r.pickup_at|date:"j M H:i" %}out since {{ when }}{% endblocktranslate %}</span>{% endif %}
+  </div>
+  {% if kind == "pickup" and r.car_still_out %}
+    <div class="row-warn">{% blocktranslate with customer=r.car_still_out.customer_name when=r.car_still_out.return_at|date:"j M H:i" %}Car not back yet: still out with {{ customer }}, due {{ when }}.{% endblocktranslate %}</div>
+  {% endif %}
+  {% if r.notes %}<div class="row-notes">{{ r.notes|linebreaksbr }}</div>{% endif %}
+
+  <div class="row-actions">
+    {% if r.phone %}<a class="btn call" href="tel:{{ r.phone|tel }}">{% blocktranslate with phone=r.phone %}Call {{ phone }}{% endblocktranslate %}</a>{% endif %}
+    {% if kind == "pickup" and r.status == "booked" %}
+      <button type="button" class="primary act" hx-post="{% url 'reservation_status' r.pk %}"
+              hx-vals='{"to": "rented", "day": "{{ day_iso }}"}' hx-target="#plan" hx-swap="outerHTML"
+              hx-disabled-elt="this">{% translate "Mark rented" %}</button>
+    {% elif kind != "pickup" and r.status == "rented" %}
+      <button type="button" class="primary act" hx-post="{% url 'reservation_status' r.pk %}"
+              hx-vals='{"to": "returned", "day": "{{ day_iso }}"}' hx-target="#plan" hx-swap="outerHTML"
+              hx-disabled-elt="this">{% translate "Mark returned" %}</button>
+    {% endif %}
+  </div>
+
+  {% if r.pk == changed_pk and message %}<p class="row-flash ok">{{ message }}</p>{% endif %}
+  {% if r.pk == changed_pk and error %}<p class="row-flash err">{{ error }}</p>{% endif %}
+  {% if r.undo_change %}
+    <button type="button" class="link undo" hx-post="{% url 'reservation_undo' r.pk %}"
+            hx-vals='{"day": "{{ day_iso }}"}' hx-target="#plan" hx-swap="outerHTML" hx-disabled-elt="this">
+      {% blocktranslate with from=r.undo_change.get_from_status_display to=r.undo_change.get_to_status_display %}Undo “{{ from }} → {{ to }}”{% endblocktranslate %}
+    </button>
+  {% endif %}
+</li>
+{% endwith %}

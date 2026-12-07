@@ -1,0 +1,42 @@
+{% extends "rentals/base.html" %}
+{% load i18n rentals_tags %}
+{% block title %}{% if search_query %}{{ search_query }} · {% endif %}{% translate "Search" %} · {% translate "Rental Calendar" %}{% endblock %}
+{% block body_class %}page-narrow{% endblock %}
+
+{% block content %}
+<form class="search-form" action="{% url 'search' %}" method="get" role="search">
+  <input type="search" name="q" value="{{ search_query }}" placeholder="{% translate 'Customer name, phone or plate' %}" aria-label="{% translate 'Search' %}" autofocus>
+  <button type="submit" class="primary">{% translate "Search" %}</button>
+</form>
+
+<div id="results" hx-get="{{ request.get_full_path }}" hx-trigger="rc-changed from:body" hx-select="#results" hx-swap="outerHTML">
+  {% if search_query %}
+    <p class="muted result-count">
+      {% if limited %}{% blocktranslate count n=results|length %}Showing the newest {{ n }} match.{% plural %}Showing the newest {{ n }} matches.{% endblocktranslate %}{% else %}{% blocktranslate count n=results|length %}{{ n }} match.{% plural %}{{ n }} matches.{% endblocktranslate %}{% endif %}
+    </p>
+    <ul class="cards">
+      {% for r in results %}
+      <li class="card-row res-{{ r.status }}">
+        <div class="row-head">
+          <span class="row-dates">{{ r.pickup_at|date:"j M Y H:i" }} → {{ r.return_at|date:"j M H:i" }}</span>
+          <span class="badge res-{{ r.status }}">{{ r.get_status_display }}</span>
+          {% if r.status == "rented" and r.return_at < now %}<span class="late">{% translate "overdue" %}</span>{% endif %}
+        </div>
+        <div class="row-customer"><strong>{{ r.customer_name }}</strong>{% if r.phone %} · <a href="tel:{{ r.phone|tel }}">{{ r.phone }}</a>{% endif %}</div>
+        <div class="row-car">{{ r.car.name }} <span class="plate">{{ r.car.plate }}</span></div>
+        {% if r.notes %}<div class="row-notes">{{ r.notes|linebreaksbr }}</div>{% endif %}
+        <div class="row-links">
+          <button type="button" data-modal-url="{% url 'reservation_edit' r.pk %}">{% translate "Open" %}</button>
+          <a class="btn" href="{% url 'timeline' %}?date={{ r.pickup_at|date:'Y-m-d' }}">{% translate "Timeline" %}</a>
+          <a class="btn" href="{% url 'daily_day' r.pickup_at|date:'Y-m-d' %}">{% translate "Pickup day" %}</a>
+        </div>
+      </li>
+      {% empty %}
+      <li class="empty">{% blocktranslate with q=search_query %}Nothing found for “{{ q }}”.{% endblocktranslate %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">{% translate "Search by any part of the customer's name, their phone number (spaces and country code don't matter) or the car's plate." %}</p>
+  {% endif %}
+</div>
+{% endblock %}

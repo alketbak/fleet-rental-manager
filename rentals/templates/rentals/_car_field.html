@@ -1,0 +1,6 @@
+{# The car picker. Reloaded by htmx (outerHTML) whenever the pickup or return changes. #}
+<div id="car-field" class="span-2 car-field">
+  {% include "rentals/_form_field.html" with field=form.car extra_class="" %}
+  {% if form.car_hint %}<p class="car-hint">{{ form.car_hint }}</p>{% endif %}
+  {% if form.car_summary %}<p class="muted small car-summary">{{ form.car_summary }}</p>{% endif %}
+</div>

@@ -1,0 +1,24 @@
+{% load i18n %}
+{# Pickup and return in one calendar: 1st click = pickup date, 2nd click = return date. Times below.  #}
+{# range-picker.js draws the calendar and fills the hidden date inputs that {{ p }} / {{ r }} render. #}
+{% with p=form.pickup_at r=form.return_at %}
+<div class="span-2 range-field{% if p.errors or r.errors %} has-error{% endif %}" data-range>
+  <div class="range-chips">
+    <button type="button" class="range-chip" data-part="pickup"{% if p.field.disabled %} disabled{% endif %}>
+      <span class="range-chip-label">{% translate "Pickup" %}</span><span class="range-chip-value">{% translate "Choose a date" %}</span>
+    </button>
+    <span class="range-arrow" aria-hidden="true">→</span>
+    <button type="button" class="range-chip" data-part="return"{% if r.field.disabled %} disabled{% endif %}>
+      <span class="range-chip-label">{% translate "Return" %}</span><span class="range-chip-value">{% translate "Choose a date" %}</span>
+    </button>
+    <span class="range-length"></span>
+  </div>
+  <div class="range-calendar" role="group" aria-label="{% translate 'Pickup and return dates' %}"></div>
+  <div class="range-times">
+    <label>{% translate "Pickup time" %}{% if not p.field.disabled %} *{% endif %} {{ p }}</label>
+    <label>{% translate "Return time" %}{% if not r.field.disabled %} *{% endif %} {{ r }}</label>
+  </div>
+  {% for e in p.errors %}<span class="field-error">{% translate "Pickup" %}: {{ e }}</span>{% endfor %}
+  {% for e in r.errors %}<span class="field-error">{% translate "Return" %}: {{ e }}</span>{% endfor %}
+</div>
+{% endwith %}

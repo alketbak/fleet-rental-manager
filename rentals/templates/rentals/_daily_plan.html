@@ -1,0 +1,29 @@
+{% load i18n %}
+{# The three lists. Re-rendered by htmx after a status button press, and refreshed every minute. #}
+<div id="plan" hx-get="{% url 'daily_day' day %}" hx-trigger="every 60s [document.visibilityState === 'visible']" hx-swap="outerHTML">
+  {% if plan.overdue %}
+  <section class="plan-section overdue-section">
+    <h2>{% translate "Overdue" %} <span class="count">{{ plan.overdue|length }}</span></h2>
+    <p class="muted small">{% translate "Still rented after their return time." %}</p>
+    <ul class="cards">
+      {% for r in plan.overdue %}{% include "rentals/_daily_row.html" with kind="overdue" %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="plan-section">
+    <h2>{% translate "Pickups" %} <span class="count">{{ plan.pickups|length }}</span></h2>
+    <ul class="cards">
+      {% for r in plan.pickups %}{% include "rentals/_daily_row.html" with kind="pickup" %}
+      {% empty %}<li class="empty">{% translate "No pickups on this day." %}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="plan-section">
+    <h2>{% translate "Returns" %} <span class="count">{{ plan.returns|length }}</span></h2>
+    <ul class="cards">
+      {% for r in plan.returns %}{% include "rentals/_daily_row.html" with kind="return" %}
+      {% empty %}<li class="empty">{% translate "No returns on this day." %}</li>{% endfor %}
+    </ul>
+  </section>
+</div>

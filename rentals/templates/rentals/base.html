@@ -1,0 +1,76 @@
+{% load static i18n %}<!DOCTYPE html>{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Rental Calendar" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'rentals/app.css' %}">
+  {# "Add to Home Screen": opens like an app, without the browser's bars. #}
+  <link rel="manifest" href="{% static 'rentals/manifest.json' %}">
+  <link rel="apple-touch-icon" href="{% static 'rentals/icon-180.png' %}">
+  <meta name="theme-color" content="#1d2330">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rentals">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  {% block head %}{% endblock %}
+  {# The translated texts for the scripts below (gettext()); loaded first, so they are ready. #}
+  <script src="{% url 'javascript-catalog' %}" defer></script>
+  <script src="{% static 'rentals/vendor/htmx-2.0.11.min.js' %}" defer></script>
+  <script src="{% static 'rentals/modal.js' %}" defer></script>
+  <script src="{% static 'rentals/range-picker.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  {% if user.is_authenticated %}
+  <header class="topbar">
+    <a class="brand" href="{% url 'timeline' %}">{% translate "Rental Calendar" %}{% if DEMO_MODE %} {% include "rentals/_demo_badge.html" %}{% endif %}</a>
+    {# On a phone the links fold away behind this button. #}
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"
+            onclick="this.setAttribute('aria-expanded', this.closest('.topbar').classList.toggle('is-open'))">{% translate "Menu" %}</button>
+    <nav id="site-nav">
+      {% url 'timeline' as timeline_url %}
+      <a href="{{ timeline_url }}"{% if request.path == timeline_url %} aria-current="page"{% endif %}>{% translate "Timeline" %}</a>
+      {% url 'daily' as daily_url %}
+      <a href="{{ daily_url }}"{% if request.path|slice:":5" == "/day/" %} aria-current="page"{% endif %}>{% translate "Daily plan" %}</a>
+      {% url 'reservations' as reservations_url %}
+      <a href="{{ reservations_url }}"{% if request.path == reservations_url %} aria-current="page"{% endif %}>{% translate "Reservations" %}</a>
+      {% url 'availability' as availability_url %}
+      <a href="{{ availability_url }}"{% if request.path == availability_url %} aria-current="page"{% endif %}>{% translate "Availability" %}</a>
+      {% url 'reports' as reports_url %}
+      <a href="{{ reports_url }}"{% if request.path == reports_url %} aria-current="page"{% endif %}>{% translate "Reports" %}</a>
+      <form class="top-search" action="{% url 'search' %}" method="get" role="search">
+        <input type="search" name="q" value="{{ search_query|default:'' }}" placeholder="{% translate 'Name, phone or plate' %}" aria-label="{% translate 'Search reservations' %}">
+      </form>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>{% endif %}
+      {% include "rentals/_lang_switch.html" %}
+      <form method="post" action="{% url 'logout' %}" class="inline">
+        {% csrf_token %}<button type="submit" class="link">{% translate "Log out" %}</button>
+      </form>
+    </nav>
+  </header>
+  {% endif %}
+
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}<li class="msg-{{ message.tags }}">{{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div id="modal-body"></div>
+  </dialog>
+  <dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title" class="confirm-title"></h2>
+      <ul class="confirm-lines"></ul>
+      <div class="confirm-actions">
+        <button type="submit" value="cancel" class="confirm-no">{% translate "No, put it back" %}</button>
+        <button type="submit" value="ok" class="primary confirm-yes">{% translate "Yes, save" %}</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends "rentals/base.html" %}
+{% load static i18n %}
+{% block title %}{% translate "Timeline" %} · {% translate "Rental Calendar" %}{% endblock %}
+{% block body_class %}page-timeline{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'rentals/vendor/vis-timeline-8.5.6.min.css' %}">{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+  <div class="btn-group zoom-group" role="group" aria-label="{% translate 'Zoom' %}">
+    <button type="button" data-zoom="day">{% translate "Day" %}</button>
+    <button type="button" data-zoom="week">{% translate "Week" %}</button>
+    <button type="button" data-zoom="2weeks">{% translate "2 weeks" %}</button>
+    <button type="button" data-zoom="month">{% translate "Month" %}</button>
+  </div>
+  <div class="tl-nav">
+    <div class="btn-group">
+      <button type="button" data-nav="-1" aria-label="{% translate 'Back' %}">‹</button>
+      <button type="button" id="today-btn">{% translate "Today" %}</button>
+      <button type="button" data-nav="1" aria-label="{% translate 'Forward' %}">›</button>
+    </div>
+    <input type="date" id="jump-date" aria-label="{% translate 'Go to date' %}">
+    <button type="button" id="fullscreen-btn" class="fs-btn" aria-pressed="false" title="{% translate 'Full screen' %}">
+      <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      <span class="fs-label">{% translate "Full screen" %}</span>
+    </button>
+  </div>
+  <label class="check"><input type="checkbox" id="show-cancelled"> {% translate "Show cancelled" %}</label>
+  <span class="spacer"></span>
+  <span class="legend">
+    <span class="dot res-booked"></span>{% translate "Booked" %}
+    <span class="dot res-rented"></span>{% translate "Rented" %}
+    <span class="dot res-overdue"></span>{% translate "Overdue" %}
+    <span class="dot res-returned"></span>{% translate "Returned" %}
+  </span>
+  <button type="button" class="primary small" id="new-btn">+ <span class="wide-only">{% translate "New reservation" %}</span><span class="narrow-only">{% translate "New" context "short button: new reservation" %}</span></button>
+</div>
+
+<div id="timeline" aria-label="{% translate 'Reservation timeline' %}" data-empty="{% translate 'No active cars yet. Add them in Admin → Cars.' %}"></div>
+<p class="hint muted">
+  <span class="hint-mouse">{% translate "Click a bar to open it. Drag a bar to move it, drag its edge to change pickup/return. Ctrl + scroll to zoom." %}</span>
+  <span class="hint-touch">{% translate "Tap a bar to open it. Swipe to scroll, pinch to zoom." %}</span>
+</p>
+
+{{ config|json_script:"timeline-config" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'rentals/vendor/vis-timeline-8.5.6.min.js' %}" defer></script>
+<script src="{% static 'rentals/timeline.js' %}" defer></script>
+{% endblock %}
